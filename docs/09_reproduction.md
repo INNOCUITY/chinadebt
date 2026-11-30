@@ -72,3 +72,8 @@ python scripts/review_cost_signal.py --root <区间记录目录> \
 ## 资金合同、余额与预期审计
 
 新增 `scripts/fetch_funding_contracts.py` 与 `scripts/audit_funding_contracts.py`，前者限定历史公告范围，后者完全离线核对目录、正文、参考月、计划/结果、发布时间及独立日历。规则与汇总分别在 `config/baselines/funding_contract_audit.json`、`reports/funding_contract_coverage.json`；来源版本改变会失败，不自动更新冻结散列。复算还需忽略目录内的普通公告解析快照与本地资金序列，公开 CI 使用合成边界测试。[字段、范围与限制](12_funding_contract_audit.md)。此入口仅审计数据，没有新预测目标/模型实验，也不启动训练；双语报告及 Dashboard 已同步。
+
+
+## DR 公开来源核验
+
+`PYTHONPATH=src:scripts .venv/bin/python scripts/audit_dr_data.py` 离线核验 29 份冻结响应及两个独立日历，需忽略目录的原文。`scripts/fetch_dr_audit.py` 超过固定采集日只允许校验缓存，不新抓可能含保留期的滚动行情。公开汇总为 `reports/dr_data_coverage.json`，规则为 `config/baselines/dr_data_audit.json`；CI 使用合成契约测试，不访问外网或原始市场值。审计执行成功不代表准入成功，本轮数据门槛失败、新预测和 PPO 均未运行。[详细范围](13_dr_data_audit.md)。

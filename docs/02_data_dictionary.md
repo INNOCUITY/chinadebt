@@ -485,3 +485,8 @@ FR/FDR数值，冲突报错，不使用keep-last静默吞掉。2022-12-31及2023
 `ficc.data.funding_contracts` 区分 `instrument`、`kind`、`reference_month`、`reported_operation_date`、带时区的 `published_at` 与保守 `available_session`/`extra_lag_session`。月度表为月份余额观察，操作后余额另列，不能反填成月初或每日真实存量。`planned_amount_100m` 与 `actual_amount_100m` 不相互覆盖；市场预期另记，未核实为 null。国库定存按年份/期号标识，`stated_value_date`/`stated_maturity_date` 为公告约定日，`actual_cash_settlement_verified` 为 false；同日不同期保留。金额单位亿元，利率百分数。
 
 普通逆回购和买断式逆回购未核实实际起息/到期；名义期限加日只用于说明推算风险，不产生特征。FDR/FR 仅为上午定盘，不改名为全天加权 DR/R。审计配置固定来源与日历散列；原始 HTML、解析行和原行情忽略，公开覆盖汇总见 [合同审计](12_funding_contract_audit.md)。
+
+
+## DR 日加权目标来源契约（2026-11-30，尚未准入训练）
+
+`ficc.data.dr_rates` 仅识别 DR001/DR007，官方 `wghtdAvgRepoRate` 为百分比，转成 `rate_bp` 乘 100；`close_bp` 单独记录，不替代目标。`date` 为实际业务日，空记录保持缺失，不前填。`published_at` 在未取得历史发布依据时为 null；响应时钟不填入该字段。后续版本选择需明确 `available_at`（带时区），仅取截止前已可用版本；当前原始快照不具备历史可用时点证明。原始值只存忽略目录，公开提交覆盖与证据散列。[审计和单位边界](13_dr_data_audit.md)。

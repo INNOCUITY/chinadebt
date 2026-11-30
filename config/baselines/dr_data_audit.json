@@ -1,0 +1,387 @@
+{
+  "version": "dr-data-audit-v1",
+  "as_of": "2026-11-30",
+  "purpose": "Source/data audit only, not an experiment preregistration.",
+  "history_scope": [
+    "2018-12-01",
+    "2025-05-30"
+  ],
+  "last_capture_date": "2026-11-30",
+  "protected_forward_start": "2026-12-01",
+  "calendar_path": "config/baselines/funding_sessions.json",
+  "calendar_sha256": "23588687cb1834b7f823a7bf826813484e1bc86105d5ae15a5bd22a9f0bb3cd4",
+  "probe_dates": [
+    "2018-12-03",
+    "2020-08-04",
+    "2025-05-30",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "historical_availability_verified": false,
+  "revision_handling_verified": false,
+  "revision_evidence": {
+    "status": "DR-specific revision window and vintage history not verified",
+    "inspected_document": "CFETS benchmark principles, December 2025, pages 4 and 17",
+    "applies_directly_to_dr_daily": false,
+    "reason": "Listed scope includes FR/FDR fixings, not DR daily weighted quotes. Do not transfer fixing-rate correction rules to DR or backdate the December 2025 text.",
+    "snapshot_does_not_prove_no_revision": true
+  },
+  "other_sources": [
+    {
+      "source": "Official Excel export",
+      "status": "HTTP 403 for both old and recent date; no bypass attempted",
+      "dates": [
+        "2020-08-04",
+        "2026-11-24"
+      ]
+    },
+    {
+      "source": "Tushare official repo_daily documentation",
+      "url": "https://tushare.pro/document/2?doc_id=256",
+      "status": "DR001.IB/DR007.IB weighted field documented in percent; access requires token/entitlement, none provided; no query made."
+    },
+    {
+      "source": "RQData official interbank repo documentation",
+      "url": "https://www.ricequant.com/doc/rqdata/python/macro-economy",
+      "status": "API documented, but historical coverage, units and vintages not verified by a data response; no authorization configured."
+    },
+    {
+      "source": "Public research repository data directory",
+      "url": "https://github.com/elephant-flower/factor-strategy/blob/master/data/README.md",
+      "sha": "61439e5a235a322283baf503112dc655f92fd86d",
+      "status": "README explicitly says CSV files are excluded. No DR time series obtained; external code not executed."
+    },
+    {
+      "source": "Shanghai CFETS-NEX public research reports",
+      "url": "https://www.cfets-nex.com.cn/Market/marketOverview/dailyReview",
+      "status": "Home and news index available; daily-review directory returned a verification page. Indexed individual reports do not establish complete historical coverage or vintage consistency; no challenge bypass attempted."
+    },
+    {
+      "source": "Investoday official DR API documentation",
+      "url": "https://std.investoday.net/apidocs/api-reference/多期限dr资金利率/多期限dr资金利率",
+      "authorization_url": "https://std.investoday.net/apidocs/faq",
+      "status": "A DR history API is documented, with required apiKey. Registration is needed even for a trial; none configured or queried. Actual coverage, units and historical publication/revision semantics remain unverified."
+    }
+  ],
+  "sources": [
+    {
+      "cache": "pages/quotes.html",
+      "url": "https://www.chinamoney.com.cn/chinese/mkdatapm/",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "3c92b4eaf46b07244b342a4dc1e35b24f336a0b91bd09c4e836dffca0c527800"
+    },
+    {
+      "cache": "pages/daily.html",
+      "url": "https://www.chinamoney.com.cn/chinese/mtdexdaily/",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "e678ff47ec2de3537b05f631b4917c3ba0e53a9eac29f566865e998c40bd3f6a"
+    },
+    {
+      "cache": "pages/prr-cn.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/prr-cn.html",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "b60fbbfe3054238b4c45e17eae102b4fce40bed23c1d18955898bee5e5123440"
+    },
+    {
+      "cache": "pages/prr-chart.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/prr-chart.html",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "3ee1d0e695b41a715eaafbacfcbf3d209a054e20da402832db90acfb2fec820d"
+    },
+    {
+      "cache": "pages/daily-repo.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/daily-pledged-repo.html",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "b3a07aac8d979104bd53b5c6f7ad0bd50dfe78e26f723307c644bdb130cb6c96"
+    },
+    {
+      "cache": "pages/basic.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/assets/js/cm-basic.js",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "4e0479941d0c9f754528b020ae2725998679eebd4f7ddd40f0e01fae3ace9af9"
+    },
+    {
+      "cache": "probes/note-live.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/note/note-880.json",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "072cced1bee151783982b0de648279cfea5517629ff8cbdce086713925f0d765"
+    },
+    {
+      "cache": "probes/note-daily.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/note/note-2062.json",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "fd9949ae5e66b381ac40b44b99a4589cfec75bdfd3365c570a141659ae35a061"
+    },
+    {
+      "cache": "probes/rolling-dr.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/prr-chrt.csv",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "cc4e7594c596b4f8b4cd6827251d9c5b61b2cfa2be16765aad9a5c4dac10d522"
+    },
+    {
+      "cache": "probes/daily-dr-latest.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/pr-dly-bltn-interbank-mark.json",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "b474ecbdf8a81ee00f4e00424f1440fb8ceb052b91e42131fc2a7cbff5b37477"
+    },
+    {
+      "cache": "rules/benchmark-principles.pdf",
+      "url": "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=3140426&mode=save&priority=0",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "69993e98c55103909ffbaaa97521b5a369335ce8ca4c757ac53c37ddf957a688"
+    },
+    {
+      "cache": "probes/export-2020-08-04.bin",
+      "url": "https://www.chinamoney.com.cn/dqs/rest/cm-u-dlrp/PrDlyBltnExcel",
+      "params": {
+        "lang": "cn",
+        "searchDate": "2020-08-04",
+        "publishedTime": 2200
+      },
+      "method": "GET",
+      "http_status": 403,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "cache": "probes/export-2026-11-24.bin",
+      "url": "https://www.chinamoney.com.cn/dqs/rest/cm-u-dlrp/PrDlyBltnExcel",
+      "params": {
+        "lang": "cn",
+        "searchDate": "2026-11-24",
+        "publishedTime": 2200
+      },
+      "method": "GET",
+      "http_status": 403,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "cache": "pages/nex.html",
+      "url": "https://www.cfets-nex.com.cn/",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "e79d65fc1853d765f31f577d5f96be26786045a92c5d7098946d2b95e9183a8a"
+    },
+    {
+      "cache": "pages/nex-index.html",
+      "url": "https://www.cfets-nex.com.cn/Market/marketOverview",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "44f27b5d029dd0328fd62a5f9081012f976191094680e12214486ea8571352e3"
+    },
+    {
+      "cache": "pages/nex-reviews.html",
+      "url": "https://www.cfets-nex.com.cn/Market/marketOverview/dailyReview",
+      "params": null,
+      "method": "GET",
+      "http_status": 200,
+      "sha256": "b74584653e044f303233489f2294d16667eacbfd2ca6be2d4415c7b8c88c5a13"
+    },
+    {
+      "cache": "probes/2018-12-03.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2018-12-03",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "7dce5babcad282a7396487d253aec468793088471387eacd82078dbcaf437279"
+    },
+    {
+      "cache": "probes/2020-08-04.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2020-08-04",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "7b17484c47c3d365229b56f551e39a675dc5f61235712cce705e3e38524cbb35"
+    },
+    {
+      "cache": "probes/2025-05-30.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2025-05-30",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "ac79fbf4fd02d8d9277b82eb3b8c09bc8c3fb307afdca3037c7d44bc0423e2e3"
+    },
+    {
+      "cache": "probes/2026-11-16.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-16",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "9c9c747c27b9f2b5d8bfb48efc2fb0c0e4782c244cff579964b6356c8b1133f4"
+    },
+    {
+      "cache": "probes/2026-11-17.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-17",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "dadfcbbf83942a0505925edb8b8e81cfb127545255361c6f0ffa6e86e8e8d49a"
+    },
+    {
+      "cache": "probes/2026-11-18.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-18",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "6d106582bce86ef0d6923c6bf154cb7b16dcd9beef5b9f177eb77991d90ce7f8"
+    },
+    {
+      "cache": "probes/2026-11-19.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-19",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "817406988160d45dd64236569f0e430b0603eef1946ff451a23b99ed80e8d8ac"
+    },
+    {
+      "cache": "probes/2026-11-20.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-20",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "41d43a86e6ef1bd24350ff1772c574f16dd525d19a02a38f3b1c48d7a1d541c6"
+    },
+    {
+      "cache": "probes/2026-11-23.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-23",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "48593a58af5d516caedf437d919c99ea56251cfb2a04ee3abdda29148dd9eda9"
+    },
+    {
+      "cache": "probes/2026-11-24.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-24",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "9af8d4611cbf6ffc34f8a6c227997148eafac0e6c3b009a04c9d53a177667177"
+    },
+    {
+      "cache": "probes/2026-11-25.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-25",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "55e4f726d5fb28dd9b04921baf28e865e991c9c73a4bb01dc3db35bfe6112aba"
+    },
+    {
+      "cache": "probes/2026-11-26.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-26",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "0783315be75ba07c10f68fecac7a2669ec35d2ce6ed9065a26f8d0ee3837f7cd"
+    },
+    {
+      "cache": "probes/2026-11-27.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "params": {
+        "lang": "en",
+        "indexType": "markInterBankVOList",
+        "searchDate": "2026-11-27",
+        "publishedTime": 2200
+      },
+      "method": "POST",
+      "http_status": 200,
+      "sha256": "d360698a6e0092b467009a2a7e8adbacfdd525876fdb7d3444cf1a2be4bb9e0a"
+    }
+  ],
+  "recent_calendar_path": "config/baselines/inventory_forward_calendar.json",
+  "recent_calendar_sha256": "8cd2ca3d3e3b8e599be2cbdffbe363e069c1e8d55f49d1eaea92c4863fb82eca",
+  "recent_scope": [
+    "2026-11-16",
+    "2026-11-27"
+  ]
+}

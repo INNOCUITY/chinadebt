@@ -18,13 +18,13 @@ def read(name):
 def main():
     st.set_page_config(page_title="国债研究证据 | Bond research", layout="wide")
     st.title("国债研究证据 / Bond research evidence")
-    st.caption("2026-11-28 交付候选 · 只读归档结果 · No robust post-cost alpha established")
+    facts = read("delivery_facts.json")
+    st.caption(f"{facts['as_of']} 交付候选 · 只读归档结果 · No robust post-cost alpha established")
     page = st.sidebar.radio(
         "页面 / Page",
         ["曲线与数据 / Data", "基线与回测 / Baselines", "RL 与消融 / RL", "风险与验收 / Risk"],
     )
     st.sidebar.info("不执行回测或训练。新时期保留；原计划仍有未完成项。")
-    facts = read("delivery_facts.json")
     if page.startswith("曲线"):
         st.subheader("曲线覆盖与新增期货信息")
         st.dataframe(pd.read_csv(REPORTS / "curve_summary.csv"), use_container_width=True)
@@ -44,6 +44,9 @@ def main():
         st.caption(
             "MLF 月份余额不是每日存量；定存约定日期不是现金划转确认；FDR 不是全天加权 DR。先核对资金风险目标，不恢复 PPO。"
         )
+        st.subheader("DR 日加权目标：近期口径一致，历史准入未通过")
+        st.json(facts["dr_audit"])
+        st.caption("近期十日 20 值核对通过；历史覆盖、首次可用时点与修订处理仍缺。未启动新预测。")
     elif page.startswith("基线"):
         st.subheader("同期间、同执行带、同账本")
         df = pd.read_csv(REPORTS / "unified_baselines.csv")

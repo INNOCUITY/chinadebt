@@ -1,0 +1,412 @@
+{
+  "version": "dr-data-audit-v1",
+  "as_of": "2026-11-30",
+  "source_config_sha256": "a1ee21fedc254e50a71e54d03bc4fa38d9a72ee0123a03bf26e9f6925d36dec5",
+  "history_scope": [
+    "2018-12-01",
+    "2025-05-30"
+  ],
+  "history_coverage": {
+    "expected_dates": 1623,
+    "observed": {
+      "DR001": 0,
+      "DR007": 0
+    },
+    "complete_pairs": 0,
+    "missing_pairs": 1623,
+    "complete": false
+  },
+  "recent_daily_coverage": {
+    "expected_dates": 10,
+    "observed": {
+      "DR001": 10,
+      "DR007": 10
+    },
+    "complete_pairs": 10,
+    "missing_pairs": 0,
+    "complete": true
+  },
+  "rolling_chart": {
+    "first": "2026-08-27",
+    "last": "2026-11-27",
+    "distinct_dates": 63,
+    "observed_by_code": {
+      "DR001": 63,
+      "DR007": 63
+    },
+    "scope": "Current rolling snapshot; not an independent training or confirmation set."
+  },
+  "daily_probes": [
+    {
+      "requested_date": "2018-12-03",
+      "returned_date": "2018-12-03",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "empty_not_zero",
+      "pair_count": 0
+    },
+    {
+      "requested_date": "2020-08-04",
+      "returned_date": "2020-08-04",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "empty_not_zero",
+      "pair_count": 0
+    },
+    {
+      "requested_date": "2025-05-30",
+      "returned_date": "2025-05-30",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "empty_not_zero",
+      "pair_count": 0
+    },
+    {
+      "requested_date": "2026-11-16",
+      "returned_date": "2026-11-16",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-17",
+      "returned_date": "2026-11-17",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-18",
+      "returned_date": "2026-11-18",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-19",
+      "returned_date": "2026-11-19",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-20",
+      "returned_date": "2026-11-20",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-23",
+      "returned_date": "2026-11-23",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-24",
+      "returned_date": "2026-11-24",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-25",
+      "returned_date": "2026-11-25",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-26",
+      "returned_date": "2026-11-26",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    },
+    {
+      "requested_date": "2026-11-27",
+      "returned_date": "2026-11-27",
+      "server_advertised_start": "2026-11-16",
+      "server_advertised_end": "2026-11-29",
+      "status": "observed_pair",
+      "pair_count": 1
+    }
+  ],
+  "crosscheck": {
+    "paired_values": 20,
+    "max_abs_difference_bp": 0.0,
+    "same_day_close_differs_from_weighted": 20
+  },
+  "units": {
+    "official_daily": "percent",
+    "canonical": "basis_points",
+    "percent_to_bp_multiplier": 100,
+    "field": "wghtdAvgRepoRate",
+    "do_not_substitute": [
+      "clsngRepoRate",
+      "latestRate",
+      "FDR001",
+      "FDR007"
+    ]
+  },
+  "publication": {
+    "live_update_minutes": 15,
+    "daily_update_window_current": "22:00-22:30 Asia/Shanghai",
+    "no_trade_display": "May keep the last traded business date; returned date must match the requested date.",
+    "historical_first_release_verified": false,
+    "response_clock_is_publication_time": false,
+    "extra_day_delay_solves_revisions": false
+  },
+  "revision": {
+    "status": "DR-specific revision window and vintage history not verified",
+    "inspected_document": "CFETS benchmark principles, December 2025, pages 4 and 17",
+    "applies_directly_to_dr_daily": false,
+    "reason": "Listed scope includes FR/FDR fixings, not DR daily weighted quotes. Do not transfer fixing-rate correction rules to DR or backdate the December 2025 text.",
+    "snapshot_does_not_prove_no_revision": true
+  },
+  "other_sources": [
+    {
+      "source": "Official Excel export",
+      "status": "HTTP 403 for both old and recent date; no bypass attempted",
+      "dates": [
+        "2020-08-04",
+        "2026-11-24"
+      ]
+    },
+    {
+      "source": "Tushare official repo_daily documentation",
+      "url": "https://tushare.pro/document/2?doc_id=256",
+      "status": "DR001.IB/DR007.IB weighted field documented in percent; access requires token/entitlement, none provided; no query made."
+    },
+    {
+      "source": "RQData official interbank repo documentation",
+      "url": "https://www.ricequant.com/doc/rqdata/python/macro-economy",
+      "status": "API documented, but historical coverage, units and vintages not verified by a data response; no authorization configured."
+    },
+    {
+      "source": "Public research repository data directory",
+      "url": "https://github.com/elephant-flower/factor-strategy/blob/master/data/README.md",
+      "sha": "61439e5a235a322283baf503112dc655f92fd86d",
+      "status": "README explicitly says CSV files are excluded. No DR time series obtained; external code not executed."
+    },
+    {
+      "source": "Shanghai CFETS-NEX public research reports",
+      "url": "https://www.cfets-nex.com.cn/Market/marketOverview/dailyReview",
+      "status": "Home and news index available; daily-review directory returned a verification page. Indexed individual reports do not establish complete historical coverage or vintage consistency; no challenge bypass attempted."
+    },
+    {
+      "source": "Investoday official DR API documentation",
+      "url": "https://std.investoday.net/apidocs/api-reference/多期限dr资金利率/多期限dr资金利率",
+      "authorization_url": "https://std.investoday.net/apidocs/faq",
+      "status": "A DR history API is documented, with required apiKey. Registration is needed even for a trial; none configured or queried. Actual coverage, units and historical publication/revision semantics remain unverified."
+    }
+  ],
+  "gate": {
+    "checks": {
+      "history_complete": false,
+      "units_verified": true,
+      "historical_availability_verified": false,
+      "revision_handling_verified": false
+    },
+    "passed": false,
+    "failed": [
+      "history_complete",
+      "historical_availability_verified",
+      "revision_handling_verified"
+    ]
+  },
+  "decision": {
+    "new_prediction_experiment_frozen": false,
+    "new_prediction_experiment_run": false,
+    "ppo_training_added": false,
+    "forward_period_accessed": false,
+    "route": "Continue public historical-target provenance work; no model execution on incomplete data.",
+    "ppo_assessment": "Rate forecasting is supervised prediction. Only consider control/RL after an action-dependent cash/inventory/cost task and predictive or economic increment are demonstrated."
+  },
+  "sources": [
+    {
+      "cache": "pages/quotes.html",
+      "url": "https://www.chinamoney.com.cn/chinese/mkdatapm/",
+      "sha256": "3c92b4eaf46b07244b342a4dc1e35b24f336a0b91bd09c4e836dffca0c527800",
+      "http_status": 200
+    },
+    {
+      "cache": "pages/daily.html",
+      "url": "https://www.chinamoney.com.cn/chinese/mtdexdaily/",
+      "sha256": "e678ff47ec2de3537b05f631b4917c3ba0e53a9eac29f566865e998c40bd3f6a",
+      "http_status": 200
+    },
+    {
+      "cache": "pages/prr-cn.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/prr-cn.html",
+      "sha256": "b60fbbfe3054238b4c45e17eae102b4fce40bed23c1d18955898bee5e5123440",
+      "http_status": 200
+    },
+    {
+      "cache": "pages/prr-chart.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/prr-chart.html",
+      "sha256": "3ee1d0e695b41a715eaafbacfcbf3d209a054e20da402832db90acfb2fec820d",
+      "http_status": 200
+    },
+    {
+      "cache": "pages/daily-repo.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/html/currency/daily-pledged-repo.html",
+      "sha256": "b3a07aac8d979104bd53b5c6f7ad0bd50dfe78e26f723307c644bdb130cb6c96",
+      "http_status": 200
+    },
+    {
+      "cache": "pages/basic.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/chinese/chinamoney/assets/js/cm-basic.js",
+      "sha256": "4e0479941d0c9f754528b020ae2725998679eebd4f7ddd40f0e01fae3ace9af9",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/note-live.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/note/note-880.json",
+      "sha256": "072cced1bee151783982b0de648279cfea5517629ff8cbdce086713925f0d765",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/note-daily.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/note/note-2062.json",
+      "sha256": "fd9949ae5e66b381ac40b44b99a4589cfec75bdfd3365c570a141659ae35a061",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/rolling-dr.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/prr-chrt.csv",
+      "sha256": "cc4e7594c596b4f8b4cd6827251d9c5b61b2cfa2be16765aad9a5c4dac10d522",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/daily-dr-latest.txt",
+      "url": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/pr-dly-bltn-interbank-mark.json",
+      "sha256": "b474ecbdf8a81ee00f4e00424f1440fb8ceb052b91e42131fc2a7cbff5b37477",
+      "http_status": 200
+    },
+    {
+      "cache": "rules/benchmark-principles.pdf",
+      "url": "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=3140426&mode=save&priority=0",
+      "sha256": "69993e98c55103909ffbaaa97521b5a369335ce8ca4c757ac53c37ddf957a688",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/export-2020-08-04.bin",
+      "url": "https://www.chinamoney.com.cn/dqs/rest/cm-u-dlrp/PrDlyBltnExcel",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "http_status": 403
+    },
+    {
+      "cache": "probes/export-2026-11-24.bin",
+      "url": "https://www.chinamoney.com.cn/dqs/rest/cm-u-dlrp/PrDlyBltnExcel",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "http_status": 403
+    },
+    {
+      "cache": "pages/nex.html",
+      "url": "https://www.cfets-nex.com.cn/",
+      "sha256": "e79d65fc1853d765f31f577d5f96be26786045a92c5d7098946d2b95e9183a8a",
+      "http_status": 200
+    },
+    {
+      "cache": "pages/nex-index.html",
+      "url": "https://www.cfets-nex.com.cn/Market/marketOverview",
+      "sha256": "44f27b5d029dd0328fd62a5f9081012f976191094680e12214486ea8571352e3",
+      "http_status": 200
+    },
+    {
+      "cache": "pages/nex-reviews.html",
+      "url": "https://www.cfets-nex.com.cn/Market/marketOverview/dailyReview",
+      "sha256": "b74584653e044f303233489f2294d16667eacbfd2ca6be2d4415c7b8c88c5a13",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2018-12-03.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "7dce5babcad282a7396487d253aec468793088471387eacd82078dbcaf437279",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2020-08-04.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "7b17484c47c3d365229b56f551e39a675dc5f61235712cce705e3e38524cbb35",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2025-05-30.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "ac79fbf4fd02d8d9277b82eb3b8c09bc8c3fb307afdca3037c7d44bc0423e2e3",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-16.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "9c9c747c27b9f2b5d8bfb48efc2fb0c0e4782c244cff579964b6356c8b1133f4",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-17.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "dadfcbbf83942a0505925edb8b8e81cfb127545255361c6f0ffa6e86e8e8d49a",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-18.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "6d106582bce86ef0d6923c6bf154cb7b16dcd9beef5b9f177eb77991d90ce7f8",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-19.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "817406988160d45dd64236569f0e430b0603eef1946ff451a23b99ed80e8d8ac",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-20.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "41d43a86e6ef1bd24350ff1772c574f16dd525d19a02a38f3b1c48d7a1d541c6",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-23.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "48593a58af5d516caedf437d919c99ea56251cfb2a04ee3abdda29148dd9eda9",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-24.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "9af8d4611cbf6ffc34f8a6c227997148eafac0e6c3b009a04c9d53a177667177",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-25.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "55e4f726d5fb28dd9b04921baf28e865e991c9c73a4bb01dc3db35bfe6112aba",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-26.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "0783315be75ba07c10f68fecac7a2669ec35d2ce6ed9065a26f8d0ee3837f7cd",
+      "http_status": 200
+    },
+    {
+      "cache": "probes/2026-11-27.json",
+      "url": "https://www.chinamoney.com.cn/ags/ms/cm-u-dlrp/PrDlyBltn",
+      "sha256": "d360698a6e0092b467009a2a7e8adbacfdd525876fdb7d3444cf1a2be4bb9e0a",
+      "http_status": 200
+    }
+  ]
+}

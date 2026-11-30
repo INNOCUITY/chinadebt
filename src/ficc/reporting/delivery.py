@@ -190,6 +190,7 @@ def collect(root):
     funding_audit = read(root, "reports/funding_data_coverage.json")
     funding_probe = read(root, "reports/funding_signal_probe.json")
     contracts = read(root, "reports/funding_contract_coverage.json")
+    dr_audit = read(root, "reports/dr_data_coverage.json")
     checks = []
     for name in [
         "acceptance_summary",
@@ -264,6 +265,18 @@ def collect(root):
         k: contracts[k]
         for k in ("archived_articles", "mlf", "treasury", "outright", "target", "decision")
     }
+    summary["dr_audit"] = {
+        k: dr_audit[k]
+        for k in (
+            "history_coverage",
+            "rolling_chart",
+            "recent_daily_coverage",
+            "crosscheck",
+            "publication",
+            "gate",
+            "decision",
+        )
+    }
     return summary, plan, baselines(matrix), ablations(root)
 
 
@@ -274,6 +287,7 @@ def render_report(f, plan, english=False):
     v = f["futures_primary_median_bp"]
     cost = f["cost_signal"]
     funding = f["funding_probe"]
+    dr = f["dr_audit"]
     lines = [
         "# China government bond research — delivery candidate"
         if en
@@ -389,6 +403,12 @@ def render_report(f, plan, english=False):
                 if en
                 else "资金压力风险在经济机制上是更直接的候选任务，尚不是预测增量结论。本地 FDR/FR 定盘值覆盖 1,619/1,623 日，不能冒充全天加权 DR/R。下一步先核对真实目标历史、单位和可用时点，再决定是否登记一个新实验。本轮未运行新模型、未追加 PPO、未使用保留前瞻数据。[详细审计与下一步](../../docs/12_funding_contract_audit.md)。"
             ),
+            "## Public DR target audit" if en else "## DR 公开目标数据审计",
+            (
+                f"The current official snapshot contains {dr['rolling_chart']['distinct_dates']} recent dates. Twenty daily weighted DR001/DR007 values across ten sessions match the official chart exactly; all twenty closing quotes differ from the weighted values. Three older-date queries return empty records, despite HTTP success. The acquired snapshots cover {dr['history_coverage']['complete_pairs']}/{dr['history_coverage']['expected_dates']} dates in the historical research scope. This describes acquired coverage, not market nonexistence. The current daily publication window is 22:00–22:30 Beijing time; historical first-release times and DR-specific revision handling remain unverified. Data admission fails. No new prediction experiment or PPO run was started. [Evidence and supervised-first route](../../docs/13_dr_data_audit.md)."
+                if en
+                else f"当前官方快照有近期 {dr['rolling_chart']['distinct_dates']} 个日期；十日日报的 20 个 DR001/DR007 日加权值与官方图表一致，20 个收盘值则均与加权值不同。三个旧日期查询虽 HTTP 成功，记录为空；已取得快照在历史研究范围覆盖 {dr['history_coverage']['complete_pairs']}/{dr['history_coverage']['expected_dates']} 日，这不是当时市场没有数据。当前日报发布窗口为北京时间 22:00–22:30，历史首次发布时间和 DR 专属修订处理仍未核实。数据准入失败，不冻结或运行新预测，不追加 PPO。[证据与监督预测优先路线](../../docs/13_dr_data_audit.md)。"
+            ),
             "## Acceptance and reproduction" if en else "## 验收与复现",
             (
                 "Archived ledger acceptances: 71/71, 92/92 and 92/92. These are preserved prior results, not freshly rerun experiments. Report and UI correctness cannot replace missing research. The original-plan checklist follows; no waiver is inferred."
@@ -411,9 +431,9 @@ def render_report(f, plan, english=False):
             ),
             "## Next decision" if en else "## 下一步决策",
             (
-                f"Stop this feature/action family under the registered route. After restoring realized incremental costs on the original PPO paths, median excess remains {f['fixed_path_cost_restored_median_bp']['2']:+.3f}/{f['fixed_path_cost_restored_median_bp']['1']:+.3f} bp (2/1 lot); the completed label diagnostic also fails its prediction gate. Neither result establishes universal signal absence. Do not launch the execution-frequency grid or resume PPO. The historical funding-announcement audit is complete for gross operations, but its frozen five-session yield-prediction increment also fails. Do not launch more hyperparameter or horizon searches on these windows. The contract audit establishes some published balance observations and contractual schedules, but does not admit daily stock or policy-surprise features. Next audit a funding-risk target before considering a new preregistration. [Current data decision](../../docs/12_funding_contract_audit.md). Original-plan gaps and reserved forward data remain unchanged."
+                f"Stop this feature/action family under the registered route. After restoring realized incremental costs on the original PPO paths, median excess remains {f['fixed_path_cost_restored_median_bp']['2']:+.3f}/{f['fixed_path_cost_restored_median_bp']['1']:+.3f} bp (2/1 lot); the completed label diagnostic also fails its prediction gate. Neither result establishes universal signal absence. Do not launch the execution-frequency grid or resume PPO. The historical funding-announcement audit is complete for gross operations, but its frozen five-session yield-prediction increment also fails. Do not launch more hyperparameter or horizon searches on these windows. The contract audit establishes some published balance observations and contractual schedules, but does not admit daily stock or policy-surprise features. The public DR audit has not admitted historical targets or vintage handling; obtain that evidence before considering a single supervised prediction preregistration. [Current data decision](../../docs/13_dr_data_audit.md). Original-plan gaps and reserved forward data remain unchanged."
                 if en
-                else f"按冻结规则停止这套特征／动作组合。沿原 PPO 成交路径加回成本后，2／1 lot 中位超额仍为 {f['fixed_path_cost_restored_median_bp']['2']:+.3f}／{f['fixed_path_cost_restored_median_bp']['1']:+.3f} bp，本轮标签预测门槛也失败；均不能外推为市场普遍无信号。不启动交易频率网格或恢复 PPO。资金公告的新操作信息审计已完成，但冻结的五日收益率预测增量亦未过门。不继续在这些窗口搜索超参数或期限；本轮合同审计取得部分余额披露和约定日历，仍不准入日频存量或政策意外特征。下一步先核对资金风险目标，再决定是否登记新实验。[当前数据决定](../../docs/12_funding_contract_audit.md)。原计划缺项与前瞻隔离保持不变。"
+                else f"按冻结规则停止这套特征／动作组合。沿原 PPO 成交路径加回成本后，2／1 lot 中位超额仍为 {f['fixed_path_cost_restored_median_bp']['2']:+.3f}／{f['fixed_path_cost_restored_median_bp']['1']:+.3f} bp，本轮标签预测门槛也失败；均不能外推为市场普遍无信号。不启动交易频率网格或恢复 PPO。资金公告的新操作信息审计已完成，但冻结的五日收益率预测增量亦未过门。不继续在这些窗口搜索超参数或期限；本轮合同审计取得部分余额披露和约定日历，仍不准入日频存量或政策意外特征。DR 公开目标审计尚未取得合格历史及修订处理证据；补齐后再考虑一次监督预测登记。[当前数据决定](../../docs/13_dr_data_audit.md)。原计划缺项与前瞻隔离保持不变。"
             ),
         ]
     )

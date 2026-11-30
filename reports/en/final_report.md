@@ -1,6 +1,6 @@
 # China government bond research — delivery candidate
 
-As of / 截至：2026-11-28。
+As of / 截至：2026-11-30。
 
 **No robust post-cost alpha established. Original-plan acceptance remains incomplete.**
 
@@ -64,6 +64,10 @@ A further 283 official articles were audited. MLF balance tables cover 79 refere
 
 Funding-pressure risk is a better-motivated candidate than further long-yield tuning, not a proven predictive result. Local FDR/FR fixings cover 1,619/1,623 sessions; they must not be relabeled as full-session weighted DR/R rates. Audit true target history, units and availability before defining one new experiment. No new model experiment, PPO training or reserved-forward-data access occurred. [Detailed audit and next steps](../../docs/12_funding_contract_audit.md).
 
+## Public DR target audit
+
+The current official snapshot contains 63 recent dates. Twenty daily weighted DR001/DR007 values across ten sessions match the official chart exactly; all twenty closing quotes differ from the weighted values. Three older-date queries return empty records, despite HTTP success. The acquired snapshots cover 0/1623 dates in the historical research scope. This describes acquired coverage, not market nonexistence. The current daily publication window is 22:00–22:30 Beijing time; historical first-release times and DR-specific revision handling remain unverified. Data admission fails. No new prediction experiment or PPO run was started. [Evidence and supervised-first route](../../docs/13_dr_data_audit.md).
+
 ## Acceptance and reproduction
 
 Archived ledger acceptances: 71/71, 92/92 and 92/92. These are preserved prior results, not freshly rerun experiments. Report and UI correctness cannot replace missing research. The original-plan checklist follows; no waiver is inferred.
@@ -100,4 +104,4 @@ Archived ledger acceptances: 71/71, 92/92 and 92/92. These are preserved prior r
 
 ## Next decision
 
-Stop this feature/action family under the registered route. After restoring realized incremental costs on the original PPO paths, median excess remains -0.654/-9.289 bp (2/1 lot); the completed label diagnostic also fails its prediction gate. Neither result establishes universal signal absence. Do not launch the execution-frequency grid or resume PPO. The historical funding-announcement audit is complete for gross operations, but its frozen five-session yield-prediction increment also fails. Do not launch more hyperparameter or horizon searches on these windows. The contract audit establishes some published balance observations and contractual schedules, but does not admit daily stock or policy-surprise features. Next audit a funding-risk target before considering a new preregistration. [Current data decision](../../docs/12_funding_contract_audit.md). Original-plan gaps and reserved forward data remain unchanged.
+Stop this feature/action family under the registered route. After restoring realized incremental costs on the original PPO paths, median excess remains -0.654/-9.289 bp (2/1 lot); the completed label diagnostic also fails its prediction gate. Neither result establishes universal signal absence. Do not launch the execution-frequency grid or resume PPO. The historical funding-announcement audit is complete for gross operations, but its frozen five-session yield-prediction increment also fails. Do not launch more hyperparameter or horizon searches on these windows. The contract audit establishes some published balance observations and contractual schedules, but does not admit daily stock or policy-surprise features. The public DR audit has not admitted historical targets or vintage handling; obtain that evidence before considering a single supervised prediction preregistration. [Current data decision](../../docs/13_dr_data_audit.md). Original-plan gaps and reserved forward data remain unchanged.

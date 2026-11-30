@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-30",
   "full_original_plan_accepted": false,
   "strategy_claim": "No robust post-cost alpha established; no production trading approval.",
   "budget_policy": "No added PPO updates, model capacity, folds or seeds. SAC and new reward training remain deferred.",
@@ -611,6 +611,73 @@
         "FDR relabeled as full-session DR"
       ],
       "next_step": "Audit actual DR001/DR007 and, if available, R007 target history, publication/vintage and units; independently reconcile cashflow rules and opening balances only if those features are proposed. Define one risk target and unseen evaluation allocation before any experiment. Do not tune old windows."
+    }
+  },
+  "dr_audit": {
+    "history_coverage": {
+      "expected_dates": 1623,
+      "observed": {
+        "DR001": 0,
+        "DR007": 0
+      },
+      "complete_pairs": 0,
+      "missing_pairs": 1623,
+      "complete": false
+    },
+    "rolling_chart": {
+      "first": "2026-08-27",
+      "last": "2026-11-27",
+      "distinct_dates": 63,
+      "observed_by_code": {
+        "DR001": 63,
+        "DR007": 63
+      },
+      "scope": "Current rolling snapshot; not an independent training or confirmation set."
+    },
+    "recent_daily_coverage": {
+      "expected_dates": 10,
+      "observed": {
+        "DR001": 10,
+        "DR007": 10
+      },
+      "complete_pairs": 10,
+      "missing_pairs": 0,
+      "complete": true
+    },
+    "crosscheck": {
+      "paired_values": 20,
+      "max_abs_difference_bp": 0.0,
+      "same_day_close_differs_from_weighted": 20
+    },
+    "publication": {
+      "live_update_minutes": 15,
+      "daily_update_window_current": "22:00-22:30 Asia/Shanghai",
+      "no_trade_display": "May keep the last traded business date; returned date must match the requested date.",
+      "historical_first_release_verified": false,
+      "response_clock_is_publication_time": false,
+      "extra_day_delay_solves_revisions": false
+    },
+    "gate": {
+      "checks": {
+        "history_complete": false,
+        "units_verified": true,
+        "historical_availability_verified": false,
+        "revision_handling_verified": false
+      },
+      "passed": false,
+      "failed": [
+        "history_complete",
+        "historical_availability_verified",
+        "revision_handling_verified"
+      ]
+    },
+    "decision": {
+      "new_prediction_experiment_frozen": false,
+      "new_prediction_experiment_run": false,
+      "ppo_training_added": false,
+      "forward_period_accessed": false,
+      "route": "Continue public historical-target provenance work; no model execution on incomplete data.",
+      "ppo_assessment": "Rate forecasting is supervised prediction. Only consider control/RL after an action-dependent cash/inventory/cost task and predictive or economic increment are demonstrated."
     }
   }
 }
