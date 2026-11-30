@@ -191,6 +191,7 @@ def collect(root):
     funding_probe = read(root, "reports/funding_signal_probe.json")
     contracts = read(root, "reports/funding_contract_coverage.json")
     dr_audit = read(root, "reports/dr_data_coverage.json")
+    dr_search = read(root, "reports/dr_public_archive_search.json")
     checks = []
     for name in [
         "acceptance_summary",
@@ -276,6 +277,9 @@ def collect(root):
             "gate",
             "decision",
         )
+    }
+    summary["dr_public_archive_search"] = {
+        k: dr_search[k] for k in ("github_candidate", "published_page", "decision")
     }
     return summary, plan, baselines(matrix), ablations(root)
 
@@ -408,6 +412,11 @@ def render_report(f, plan, english=False):
                 f"The current official snapshot contains {dr['rolling_chart']['distinct_dates']} recent dates. Twenty daily weighted DR001/DR007 values across ten sessions match the official chart exactly; all twenty closing quotes differ from the weighted values. Three older-date queries return empty records, despite HTTP success. The acquired snapshots cover {dr['history_coverage']['complete_pairs']}/{dr['history_coverage']['expected_dates']} dates in the historical research scope. This describes acquired coverage, not market nonexistence. The current daily publication window is 22:00–22:30 Beijing time; historical first-release times and DR-specific revision handling remain unverified. Data admission fails. No new prediction experiment or PPO run was started. [Evidence and supervised-first route](../../docs/13_dr_data_audit.md)."
                 if en
                 else f"当前官方快照有近期 {dr['rolling_chart']['distinct_dates']} 个日期；十日日报的 20 个 DR001/DR007 日加权值与官方图表一致，20 个收盘值则均与加权值不同。三个旧日期查询虽 HTTP 成功，记录为空；已取得快照在历史研究范围覆盖 {dr['history_coverage']['complete_pairs']}/{dr['history_coverage']['expected_dates']} 日，这不是当时市场没有数据。当前日报发布窗口为北京时间 22:00–22:30，历史首次发布时间和 DR 专属修订处理仍未核实。数据准入失败，不冻结或运行新预测，不追加 PPO。[证据与监督预测优先路线](../../docs/13_dr_data_audit.md)。"
+            ),
+            (
+                "The public-archive follow-up admitted no new DR history. All 520 paired values in one candidate match its bundled demonstration formulas, including 484 rows labeled as an official adapter. Another page has 249 DR007-labeled dates but links to the FR/FDR fixing source, lacks revision evidence, and differs from the official DR chart beyond its displayed rounding on 16 of 50 overlapping dates. Macroview's historical export requires login. No new prediction was frozen or run. A contractual cash-flow risk calendar is a possible alternative; a morning-fixing forecast would require a separately audited target. [Follow-up audit](../../docs/13_dr_data_audit.md), [acceptance closeout](../../docs/14_acceptance_closeout.md), [dashboard guide](../../docs/15_dashboard_guide.md)."
+                if en
+                else "公开档案续审没有准入新 DR 历史：一个候选的 520 对值全部符合其内置演示公式，其中 484 行却标注官方适配来源；另一页面有 249 个标作 DR007 的日期，但链接到 FR/FDR 定盘源，缺修订证据，且与官方 DR 图重叠的 50 日中有 16 日差异超过展示精度能解释的范围。Macroview 历史导出要求登录。本轮不冻结或运行新预测；可先考虑合同现金流风险日历，上午定盘预测则需另行审计目标。[续审记录](../../docs/13_dr_data_audit.md)、[验收收口](../../docs/14_acceptance_closeout.md)、[Dashboard 使用](../../docs/15_dashboard_guide.md)。"
             ),
             "## Acceptance and reproduction" if en else "## 验收与复现",
             (

@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-11-30",
+  "purpose": "Rejected-candidate provenance audit only; no model preregistration.",
+  "protected_forward_start": "2026-12-01",
+  "sources": [
+    {
+      "cache": "liquidity.csv",
+      "url": "https://github.com/littlepeachh/macroscope-dashboard-v9/blob/c5ea71486386b920d5851ed8dbd89ec432b2d5ef/data/liquidity.csv",
+      "sha256": "e95d99c71944c249cbe0415f6cf86fcdc01e03e7ca6b78f4582a0f16435a061f",
+      "kind": "github_text_snapshot",
+      "commit": "c5ea71486386b920d5851ed8dbd89ec432b2d5ef"
+    },
+    {
+      "cache": "demo_source.txt",
+      "url": "https://github.com/littlepeachh/macroscope-dashboard-v9/blob/c5ea71486386b920d5851ed8dbd89ec432b2d5ef/scripts/generate_demo_data.py",
+      "sha256": "f9c4b6909d98f9e2cbdb1d54261c5f8d6b9036d04a12eaaffcd1b3284f0d06eb",
+      "kind": "github_text_snapshot",
+      "commit": "c5ea71486386b920d5851ed8dbd89ec432b2d5ef"
+    },
+    {
+      "cache": "pipeline_source.txt",
+      "url": "https://github.com/littlepeachh/macroscope-dashboard-v9/blob/c5ea71486386b920d5851ed8dbd89ec432b2d5ef/src/pipeline.py",
+      "sha256": "fb473bd875666561a7ef3a67e4588cbf5e348636e4bdf18657a2e88f4359e23e",
+      "kind": "github_text_snapshot",
+      "commit": "c5ea71486386b920d5851ed8dbd89ec432b2d5ef"
+    },
+    {
+      "cache": "provider_source.txt",
+      "url": "https://github.com/littlepeachh/macroscope-dashboard-v9/blob/c5ea71486386b920d5851ed8dbd89ec432b2d5ef/src/extended_providers.py",
+      "sha256": "3bdc8f0bf9779fc6b6b9732bd2c1726fc541ae9c6a36f8bf1a658358beb07fcc",
+      "kind": "github_text_snapshot",
+      "commit": "c5ea71486386b920d5851ed8dbd89ec432b2d5ef"
+    },
+    {
+      "cache": "macrocuriosity.html",
+      "url": "https://www.macrocuriosity.com/china/indicator/dr007/evidence",
+      "sha256": "4a0a8043f64e845c0db676fbedccabf45f03f68ae355015b6a5f12687ff7cb05",
+      "kind": "http_snapshot",
+      "http_status": 200
+    }
+  ],
+  "reference_chart": {
+    "path": "datasets/dr-audit-v1/probes/rolling-dr.txt",
+    "sha256": "cc4e7594c596b4f8b4cd6827251d9c5b61b2cfa2be16765aad9a5c4dac10d522"
+  },
+  "browser_observations": [
+    {
+      "url": "https://www.macroview.club/data?code=cn_dr007",
+      "action": "Selected all data, then clicked Download",
+      "result": "Public chart displayed multiple years; download required login. Visible table held 10 recent rows. No login or export obtained.",
+      "observed_on": "2026-11-30"
+    }
+  ],
+  "other_candidates": [
+    {
+      "url": "https://kzzdata.com/short-bond",
+      "finding": "Page explicitly reports only 66 paired dates from 2026-08-24 to 2026-11-27, insufficient history."
+    },
+    {
+      "url": "https://sc.macromicro.me/series/5899/cn-dr007",
+      "finding": "Public page fetch returned HTTP 403; no bypass or data obtained."
+    }
+  ],
+  "historical_first_release_verified": false,
+  "revision_handling_verified": false
+}

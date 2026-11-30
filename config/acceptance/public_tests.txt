@@ -19,3 +19,4 @@ tests/test_funding_announcements.py
 tests/test_funding_signal_probe.py
 tests/test_funding_contracts.py
 tests/test_dr_rates.py
+tests/test_dr_public_archives.py

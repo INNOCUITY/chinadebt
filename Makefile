@@ -90,8 +90,9 @@ sensitivity:  ## 参数敏感性网格
 report:  ## 从归档证据生成双语报告与图表（不训练）
 	$(PY) scripts/build_report.py
 
-serve:  ## 启动 Streamlit 演示
-	$(PY) -m streamlit run apps/dashboard/app.py
+PORT ?= 8501
+serve:  ## 本机启动只读 Dashboard；可用 PORT=8502 更换端口
+	$(PY) -m streamlit run apps/dashboard/app.py --server.address 127.0.0.1 --server.port $(PORT) --server.headless true --browser.gatherUsageStats false
 
 # ------------------------- 质量 -------------------------
 test:  ## 单元测试（离线，必须全绿）

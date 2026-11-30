@@ -12,7 +12,9 @@ make delivery-check
 make serve
 ```
 
-`make reproduce` 从已提交的研究摘要重建 `reports/unified_baselines.csv`、`rl_ablation.csv`、`delivery_facts.json`、`acceptance_status.json`、中英双语报告及两张 Python 图。它不生成新策略结果、不下载行情、不跑 RL。所有输入散列及文本输出散列见 `reports/delivery_manifest.json`；PNG 会因渲染环境有字节差异，因此检查数值来源和图存在性，不跨平台声称像素完全一致。
+`make reproduce` 从已提交的研究摘要重建 `reports/unified_baselines.csv`、`rl_ablation.csv`、`delivery_facts.json`、`acceptance_status.json`、中英双语报告及四张 Python 图。它不生成新策略结果、不下载行情、不跑 RL。所有输入散列及文本输出散列见 `reports/delivery_manifest.json`；PNG 会因渲染环境有字节差异，因此检查数值来源和图存在性，不跨平台声称像素完全一致。
+
+[Dashboard 启动、端口与排错指南](15_dashboard_guide.md)。`make serve` 默认在本机 `http://127.0.0.1:8501` 提供服务，`PORT=8502` 可换端口。
 
 Dashboard 位于 `apps/dashboard/app.py`，四页读取已落盘结果，明确日期、样本期间、执行带和未完成项目。它不支持界面临时计算任意日期的账本；新日期须先离线回放。这是原计划“任意日期可复现”的剩余差距。
 

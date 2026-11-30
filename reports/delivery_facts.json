@@ -679,5 +679,42 @@
       "route": "Continue public historical-target provenance work; no model execution on incomplete data.",
       "ppo_assessment": "Rate forecasting is supervised prediction. Only consider control/RL after an action-dependent cash/inventory/cost task and predictive or economic increment are demonstrated."
     }
+  },
+  "dr_public_archive_search": {
+    "github_candidate": {
+      "all_rows": 5050,
+      "all_rows_first": "20061008",
+      "all_rows_last": "20261105",
+      "paired_first": "20240102",
+      "paired_last": "20251229",
+      "candidate_pairs": 520,
+      "overlap_with_demo_dates": 520,
+      "both_values_match_demo": 520,
+      "max_abs_difference_percentage_points": 8.881784197001252e-16,
+      "matching_rows_with_demo_source_label": 36,
+      "matching_rows_with_official_adapter_label": 484,
+      "admitted": false,
+      "reason": "Both DR values match bundled synthetic demonstration series. Row-level source text does not prove per-field provenance; merge retains old non-null values while replacing the source label."
+    },
+    "published_page": {
+      "rows": 249,
+      "first": "2025-11-10",
+      "last": "2026-11-10",
+      "primary_source_link": "https://www.chinamoney.com.cn/chinese/bkfrr/",
+      "unknown_revision_rows": 249,
+      "overlap_with_official_dr_chart": 50,
+      "max_abs_difference_bp": 2.6200000000000045,
+      "differences_beyond_two_decimal_rounding": 16,
+      "admitted": false,
+      "reason": "Source link is the FR/FDR fixing page, not proof of DR weighted identity. Displayed dates and unmarked revisions do not prove historical availability or no revisions."
+    },
+    "decision": {
+      "new_admitted_historical_pairs": 0,
+      "data_gate_passed": false,
+      "prediction_frozen_or_run": false,
+      "ppo_added": false,
+      "forward_period_accessed": false,
+      "alternative": "First consider an as-published contractual cash-flow risk calendar; any morning-fixing forecast is a separately audited target, not a DR substitute."
+    }
   }
 }

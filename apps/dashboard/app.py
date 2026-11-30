@@ -47,6 +47,11 @@ def main():
         st.subheader("DR 日加权目标：近期口径一致，历史准入未通过")
         st.json(facts["dr_audit"])
         st.caption("近期十日 20 值核对通过；历史覆盖、首次可用时点与修订处理仍缺。未启动新预测。")
+        st.warning(
+            "公开历史续审仍未准入：已排除演示数据混入、来源口径不符的候选；不启动预测或 PPO。"
+        )
+        with st.expander("公开档案排除证据 / Archive screening"):
+            st.json(facts["dr_public_archive_search"])
     elif page.startswith("基线"):
         st.subheader("同期间、同执行带、同账本")
         df = pd.read_csv(REPORTS / "unified_baselines.csv")
@@ -108,6 +113,16 @@ def main():
         st.dataframe(pd.read_csv(REPORTS / "stress_test.csv"), use_container_width=True)
         st.json(facts["archived_acceptance"])
         status = read("acceptance_status.json")
+        counts = pd.Series([r["status"] for r in status["items"]]).value_counts()
+        columns = st.columns(3)
+        for column, key, label in zip(
+            columns,
+            ("evidenced", "partial", "deferred"),
+            ("已有证据", "部分完成", "暂缓"),
+            strict=True,
+        ):
+            column.metric(label, int(counts.get(key, 0)))
+        st.caption("条目工作量不同，计数不是完成百分比。")
         st.error("完整原计划验收尚未通过：SAC、风险惩罚、RL 去成本、完整五方等缺口仍保留。")
         st.dataframe(
             pd.DataFrame(status["items"])[["id", "plan", "status", "title", "remaining"]],
